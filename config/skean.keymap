@@ -9,56 +9,93 @@
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/outputs.h>
 
-#define DEF 0
-#define LWR 1
-#define RSE 2
-#define ADJ 3
+#define BASE    0
+#define SYM_NAV 1
+#define NUM     2
+#define FUNC    3
+#define BT_SYS  4
 
 &lt {
-    quick_tap_ms = <200>;
+    tapping-term-ms = <200>;
+    quick-tap-ms = <200>;
 };
 
 &mt {
-    quick_tap_ms = <200>;
+    tapping-term-ms = <200>;
+    quick-tap-ms = <200>;
+    flavor = "tap-preferred";
 };
 
 / {
+    combos {
+        compatible = "zmk,combos";
+
+        combo_lang {
+            timeout-ms = <50>;
+            key-positions = <19 20>; /* Y + U */
+            bindings = <&kp LA(LSHFT)>;
+        };
+    };
+
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+
+        tri_layer {
+            if-layers = <SYM_NAV FUNC>;
+            then-layer = <BT_SYS>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
-        default_layer {
+        base_layer {
+            display-name = "Base";
             bindings = <
-&mt LALT ESC     &kp Q  &kp W  &kp E     &kp R  &kp T      &kp Y      &kp U          &kp I                  &kp O    &kp P     &kp LBKT
-&mt LCTRL TAB    &kp A  &kp S  &kp D     &kp F  &kp G      &kp H      &kp J          &kp K                  &kp L    &kp SEMI  &kp SQT
-&mt LSHIFT BSLH  &kp Z  &kp X  &kp C     &kp V  &kp B      &kp N      &kp M          &kp COMMA              &kp DOT  &kp FSLH  &mt LALT GRAVE
-                               &kp LGUI  &mo 1  &lt 2 RET  &kp SPACE  &kp BACKSPACE  &mt LS(LEFT_ALT) CAPS
+&none  &kp Q        &mt LGUI W  &kp E       &kp R        &kp T            &kp Y             &kp U        &kp I          &kp O    &kp P     &none
+&none  &mt LALT A   &kp S       &kp D       &kp F        &kp G            &kp H             &kp J        &kp K          &kp L    &kp SEMI  &none
+&none  &kp Z        &kp X       &kp C       &kp V        &kp B            &kp N             &kp M        &kp COMMA      &kp DOT  &kp FSLH  &none
+                                &lt FUNC LBKT &mt LCTRL BSPC &mt LSHFT SPACE  &lt SYM_NAV SPACE &lt NUM BSPC &mt LSHFT SQT
             >;
         };
 
-        lower_layer {
+        sym_nav_layer {
+            display-name = "Sym & Nav";
             bindings = <
-&trans     &kp N1    &kp N2       &kp N3        &kp N4          &kp N5            &kp N6             &kp N7           &kp N8     &kp N9                &kp N0                 &trans
-&trans     &kp EXCL  &kp AT       &kp HASH      &kp DOLLAR      &kp PERCENT       &kp CARET          &kp AMPS         &kp ASTRK  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &none
-&kp LSHFT  &none     &kp KP_PLUS  &kp KP_MINUS  &kp LEFT_BRACE  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp RIGHT_BRACE  &kp MINUS  &kp EQUAL             &none                  &kp BSLH
-                                  &kp LGUI      &trans          &mo 3             &trans             &kp DEL          &kp QMARK
+&none  &trans  &trans  &kp MINUS  &kp LPAR  &kp RPAR   &kp DEL    &gresc    &kp BSPC   &trans    &kp LBKT  &none
+&none  &trans  &trans  &kp EQUAL  &kp EXCL  &kp AMPS   &kp RET    &kp UP    &kp TAB    &trans    &kp SQT   &none
+&none  &trans  &trans  &kp AT     &kp CARET &kp DLLR   &kp LEFT   &kp DOWN  &kp RIGHT  &trans    &kp RBKT  &none
+                       &kp BSLH   &trans    &trans     &trans     &trans    &kp LALT
             >;
         };
 
-        raise_layer {
+        num_layer {
+            display-name = "Numbers";
             bindings = <
-&kp LS(LG(N4))  &kp LS(LC(LG(N4)))  &kp LS(LG(N5))  &none     &kp PAGE_DOWN  &kp HOME  &none               &none                &kp PG_UP     &kp PG_DN      &kp HOME  &kp LS(LG(LC(N4)))
-&kp F1          &kp F2              &kp F3          &kp F4    &kp F5         &kp F6    &kp LEFT            &kp DOWN             &kp UP_ARROW  &kp RIGHT      &kp END   &none
-&kp F7          &kp F8              &kp F9          &kp F10   &kp F11        &kp F12   &kp LC(LEFT_ARROW)  &kp LC(RIGHT_ARROW)  &kp LA(LEFT)  &kp LA(RIGHT)  &trans    &trans
-                                                    &kp LGUI  &mo 3          &trans    &trans              &trans               &trans
+&none  &trans  &trans  &trans  &trans  &trans  &kp N7  &kp N8  &kp N9  &kp N0  &kp BSLH   &none
+&none  &trans  &trans  &trans  &trans  &trans  &kp N4  &kp N5  &kp N6  &kp MINUS &kp EQUAL &none
+&none  &trans  &trans  &trans  &trans  &trans  &kp N1  &kp N2  &kp N3  &trans  &trans     &none
+                       &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
-        adjust_layer {
+        func_layer {
+            display-name = "Func";
             bindings = <
-&sys_reset    &bootloader   &studio_unlock         &none         &none         &none         &none         &none         &none         &studio_unlock         &bootloader   &sys_reset
-&bt BT_CLR    &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &bt BT_SEL 4  &bt BT_SEL 3  &bt BT_SEL 2  &bt BT_SEL 1  &bt BT_SEL 0  &bt BT_CLR
-&out OUT_TOG  &bt BT_CLR    &none         &none         &none         &none         &none         &none         &none         &none         &none         &none
-                                          &trans        &none         &trans        &trans        &none         &trans
+&none  &kp ESC   &kp F2     &kp F4        &kp F10       &kp DEL        &kp LPAR   &kp RPAR   &kp EXCL   &kp AT     &kp TILDE  &none
+&none  &kp TAB   &kp F1     &kp F5        &kp LC(LS(UP)) &kp RET       &kp LBRC   &kp RBRC   &kp MINUS  &kp EQUAL  &kp SQT    &none
+&none  &kp LALT  &kp PSCRN  &kp LA(LEFT)  &kp LC(LS(DOWN)) &kp LA(RIGHT) &kp LBKT &kp RBKT   &kp UNDER  &kp PLUS   &kp BSLH   &none
+                            &trans        &trans        &trans         &trans     &trans     &trans
+            >;
+        };
+
+        bt_sys_layer {
+            display-name = "Bluetooth";
+            bindings = <
+&none  &sys_reset    &bootloader    &none          &none         &none         &none         &none         &none         &none          &bootloader   &none
+&none  &bt BT_CLR    &bt BT_SEL 0   &bt BT_SEL 1   &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 3  &bt BT_SEL 2  &bt BT_SEL 1  &bt BT_SEL 0   &bt BT_CLR    &none
+&none  &out OUT_TOG  &bt BT_CLR_ALL &none          &none         &none         &none         &none         &none         &none          &none         &none
+                                    &trans         &trans        &trans        &trans        &trans        &trans
             >;
         };
     };
