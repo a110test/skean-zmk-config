@@ -13,9 +13,16 @@
 #
 ---
 include:
-  - board: skean_left
+  - board: nice_nano_v2
+    shield: skean_dongle
     snippet: studio-rpc-usb-uart
     cmake-args: -DCONFIG_ZMK_STUDIO=y
-    artifact-name: skean_left_studio
+    artifact-name: skean_dongle_studio
+  - board: skean_left
+    cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n
+    artifact-name: skean_left_peripheral
   - board: skean_right
-
+    artifact-name: skean_right_peripheral
+  - board: nice_nano_v2
+    shield: settings_reset
+    artifact-name: settings_reset
