@@ -16,23 +16,38 @@
 #define BT_SYS  4
 
 &lt {
-    tapping-term-ms = <200>;
-    quick-tap-ms = <200>;
-};
-
-&mt {
-    tapping-term-ms = <200>;
-    quick-tap-ms = <200>;
-    flavor = "tap-preferred";
+    tapping-term-ms = <160>;
+    quick-tap-ms = <160>;
+    flavor = "balanced";
 };
 
 / {
+    behaviors {
+        hrm: home_row_mods {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <200>;
+            bindings = <&kp>, <&kp>;
+        };
+
+        tmt: thumb_mod_tap {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <150>;
+            quick-tap-ms = <150>;
+            bindings = <&kp>, <&kp>;
+        };
+    };
+
     combos {
         compatible = "zmk,combos";
 
         combo_lang {
             timeout-ms = <50>;
-            key-positions = <19 20>; /* Y + U */
+            key-positions = <6 7>; /* Y + U */
             bindings = <&kp LA(LSHFT)>;
         };
     };
@@ -52,10 +67,10 @@
         base_layer {
             display-name = "Base";
             bindings = <
-&none  &kp Q        &mt LGUI W  &kp E       &kp R        &kp T            &kp Y             &kp U        &kp I          &kp O    &kp P     &none
-&none  &mt LALT A   &kp S       &kp D       &kp F        &kp G            &kp H             &kp J        &kp K          &kp L    &kp SEMI  &none
-&none  &kp Z        &kp X       &kp C       &kp V        &kp B            &kp N             &kp M        &kp COMMA      &kp DOT  &kp FSLH  &none
-                                &lt FUNC LBKT &mt LCTRL BSPC &mt LSHFT SPACE  &lt SYM_NAV SPACE &lt NUM BSPC &mt LSHFT SQT
+&none  &kp Q         &hrm LGUI W  &kp E       &kp R         &kp T             &kp Y             &kp U         &kp I           &kp O    &kp P     &none
+&none  &hrm LALT A   &kp S        &kp D       &kp F         &kp G             &kp H             &kp J         &kp K           &kp L    &kp SEMI  &none
+&none  &kp Z         &kp X        &kp C       &kp V         &kp B             &kp N             &kp M         &kp COMMA       &kp DOT  &kp FSLH  &none
+                                  &lt FUNC LBKT &tmt LCTRL BSPC &tmt LSHFT SPACE  &lt SYM_NAV SPACE &lt NUM BSPC  &tmt LSHFT SQT
             >;
         };
 
@@ -92,7 +107,7 @@
         bt_sys_layer {
             display-name = "Bluetooth";
             bindings = <
-&none  &sys_reset    &bootloader    &none          &none         &none         &none         &none         &none         &none          &bootloader   &none
+&none  &sys_reset    &bootloader    &studio_unlock &none         &none         &none         &none         &none         &studio_unlock &bootloader   &none
 &none  &bt BT_CLR    &bt BT_SEL 0   &bt BT_SEL 1   &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 3  &bt BT_SEL 2  &bt BT_SEL 1  &bt BT_SEL 0   &bt BT_CLR    &none
 &none  &out OUT_TOG  &bt BT_CLR_ALL &none          &none         &none         &none         &none         &none         &none          &none         &none
                                     &trans         &trans        &trans        &trans        &trans        &trans
